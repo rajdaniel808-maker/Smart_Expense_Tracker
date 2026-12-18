@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Income - Smart Expense Tracker</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}">
+</head>
+<body>
+    <div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <h2>💰 Smart Expense Tracker</h2>
+
+        <nav>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/income" class="active">Income</a>
+            <a href="/expenses">Expenses</a>
+            <a href="/transactions">Transactions</a>
+            <a href="/reports">Reports</a>
+            <a href="/logout">Logout</a>
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header>
+            <span>Personal Finance</span>
+            <span>● {{ session['full_name'] }}</span>
+        </header>
+
+        <section class="welcome">
+            <h1>Add Income</h1>
+            <p>{{message}}</p>
+            <p>Record your income details below.</p>
+        </section>
+        <form action="/income" method="post">
+            <label>Income Amount</label>
+            <input type="number" name="amount"
+                   step="0.01" min="0.01" required>
+
+            <br><br>
+
+            <label>Income Source</label>
+            <select name="source" required>
+                <option value="">Select Source</option>
+                <option value="Salary">Salary</option>
+                <option value="Business">Business</option>
+                <option value="Freelancing">Freelancing</option>
+                <option value="Investment">Investment</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <br><br>
+
+            <label>Description</label>
+            <textarea name="description"
+                      placeholder="Enter description"></textarea>
+
+            <br><br>
+
+            <label>Income Date</label>
+            <input type="date" name="income_date" required>
+
+            <br><br>
+
+            <button type="submit">Add Income</button>
+
+        </form>
+        <div>
+            <h2>Income History</h2>
+
+            <table>
+                <tr>
+                    <th>Amount</th>
+                    <th>Source</th>
+                    <th>Description</th>
+                    <th>Date</th>
+                </tr>
+                {% for income in incomes %}
+                <tr>
+                    <td>₹{{income[2]}}</td>
+                    <td>{{income[3]}}</td>
+                    <td>{{income[4]}}</td>
+                    <td>{{income[5]}}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+
+    </main>
+
+</div>
+    
+</body>
+</html>

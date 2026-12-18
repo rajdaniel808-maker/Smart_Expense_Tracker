@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Smart Expense Tracker</title>
+    <link  rel="stylesheet"   href="{{url_for('static',filename='css/style.css')}}">
+</head>
+<body>
+    <div class="container">
+    <aside class="sidebar">
+        <h2>💰Smart Expense Tracker</h2>
+        <nav>
+            <a href="/dashboard">▦Dashboard</a>
+            <a href="/income">↗Income</a>
+            <a href="/expenses">↘Expenses</a>
+            <a href="/transactions">▤Transactions</a>
+            <a href="/reports">▣Reports</a>
+            <a href="/logout">⇥Logout</a>
+        </nav>
+    </aside>
+
+<!--Main Content-->
+<main class="main-content">
+    <header>
+            <span style="color: black;">Personal Finance</span>
+            <span style="color: black;">● {{ session['full_name'] }}</span>
+    </header>
+    <div>
+    <section class="welcome">
+            <h1>Welcome to the Dashboard</h1>
+            <p>Here's your financial overview</p>
+    </section>
+
+    <!--KPI Cards-->
+    <section class="cards">
+            <div class="card income">
+                <h3>Total Income</h3>
+                <h2>₹0.00</h2>
+                <p>All recorded income</p>
+            </div>
+
+            <div class="card expense">
+                <h3>Total Expenses</h3>
+                <h2>₹0.00</h2>
+                <p>All recorded expenses</p>
+            </div>
+
+            <div class="card balance">
+                <h3>Available Balance</h3>
+                <h2>₹0.00</h2>
+                <p>Income minus expenses</p>
+            </div>
+
+            <div class="card savings">
+                <h3>Savings Rate</h3>
+                <h2>0.0%</h2>
+                <p>Based on total income</p>
+            </div>
+
+
+
+
+    </section>
+      
+   
+    <!-- Analytics -->
+    <section class="analytics">
+
+            <div class="chart-box">
+                <h3>Income vs Expenses</h3>
+                <p>Charts will appear here.</p>
+            </div>
+
+            <div class="chart-box">
+                <h3>Expense Categories</h3>
+                <p>Add expenses to see category insights.</p>
+            </div>
+
+    </section>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</main>
+
+</div>
+</body>
+</html>

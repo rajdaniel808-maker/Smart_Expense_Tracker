@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Smart Expense Tracker</title>
+</head>
+<body>
+    <center>
+    
+    <div style="margin-top: 250px; margin-bottom: 250px; margin-left: 600px; margin-right: 250px; display: flex;">
+    <div style="background-color: bisque; padding: 30px; margin-right:30px;">
+             <img src="{{url_for('static',filename='images/money.png')}}" alt="Money">
+    </div>
+    <div style="margin-left: 20px;">
+    <h1>Welcome Back!</h1>
+    <p>Login in to Your Account</p>
+    
+    <form method="post">
+        <input type="email" name="email" placeholder="Email" required>
+        <br> <br>
+        <input type="password" name="password" placeholder="Password" required>
+        <br><br>
+
+        <button type="submit" style="background-color: blue; color: aliceblue; width: 100px;">Login</button>
+
+    </form>
+    
+    <p>{{message}}</p>
+    <p>Don't have an account?
+       <a href="/register">Register Here</a>
+    </p>
+    </div>
+    </div>
+    </center>
+</body>
+</html>
