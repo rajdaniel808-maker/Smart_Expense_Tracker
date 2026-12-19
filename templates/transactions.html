@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction - Smart Expense Tracker</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}">
+<body>
+
+    <div class="container">
+    <aside class="sidebar">
+        <h2>💰Smart Expense Tracker</h2>
+        <nav>
+            <a href="/dashboard">▦Dashboard</a>
+            <a href="/income">↗Income</a>
+            <a href="/expenses">↘Expenses</a>
+            <a href="/transactions">▤Transactions</a>
+            <a href="/reports">▣Reports</a>
+            <a href="/logout">⇥Logout</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header>
+            <span style="color:black;">Personal Finance</span>
+            <span style="color: black;">● {{ session['full_name'] }}</span>
+        </header>
+
+        <section class="welcome">
+            <h1>Transaction History</h1>
+            <p>view all your income and expenses in one place </p>
+
+            <div class="trantable">
+                <h2>All Transactions</h2>
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Category / Source</th>
+                                <th>Description</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for record in records %}
+
+                            <tr>
+                                <td>{{ record[0] }}</td>
+
+                                <td>₹{{ record[1] }}</td>
+
+                                <td>{{ record[2] }}</td>
+
+                                <td>{{ record[3] }}</td>
+
+                                <td>{{ record[4] }}</td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            
+        </section>
+
+    </main>
+
+    </div>
+    
+</body>
+</html>
