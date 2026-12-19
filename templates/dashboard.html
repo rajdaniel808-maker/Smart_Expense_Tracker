@@ -36,25 +36,25 @@
     <section class="cards">
             <div class="card income">
                 <h3>Total Income</h3>
-                <h2>₹0.00</h2>
+                <h2>₹{{"%.2f"|format(total_income)}}</h2>
                 <p>All recorded income</p>
             </div>
 
             <div class="card expense">
                 <h3>Total Expenses</h3>
-                <h2>₹0.00</h2>
+                <h2>₹{{"%.2f"|format(total_expenses)}}</h2>
                 <p>All recorded expenses</p>
             </div>
 
             <div class="card balance">
                 <h3>Available Balance</h3>
-                <h2>₹0.00</h2>
+                <h2>₹{{"%.2f"|format(balance)}}</h2>
                 <p>Income minus expenses</p>
             </div>
 
             <div class="card savings">
                 <h3>Savings Rate</h3>
-                <h2>0.0%</h2>
+                <h2>{{"%.2f"|format(savings_rate)}}%</h2>
                 <p>Based on total income</p>
             </div>
 
@@ -65,16 +65,16 @@
       
    
     <!-- Analytics -->
-    <section class="analytics">
+    <section class="analytics" style="display: flex;">
 
-            <div class="chart-box">
+            <div class="chart-box" style="height: 300px; width: 600px;">
                 <h3>Income vs Expenses</h3>
-                <p>Charts will appear here.</p>
+                <canvas id="incomeExpenseChart"></canvas>
             </div>
 
-            <div class="chart-box">
+            <div class="chart-box" style="height: 300px; width: 400px; margin-left: 150px;">
                 <h3>Expense Categories</h3>
-                <p>Add expenses to see category insights.</p>
+                <canvas id="expenseCategoryChart"></canvas>
             </div>
 
     </section>
@@ -95,5 +95,50 @@
 </main>
 
 </div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctx = document.getElementById("incomeExpenseChart");
+
+    new Chart(ctx,{
+        type:'bar',
+
+        data:{
+            labels:{{months|tojson}},
+
+        datasets:[
+            {
+                label:'Income',
+                data:{{income_values|tojson}},
+                backgroundColor:'#2563eb'
+            },
+            {
+                label:'Expenses',
+                data:{{expense_values|tojson}},
+                backgroundColor:'#f97316'
+            }
+        ]
+        },
+        options:{
+            responsive:true,
+            maintainAspectRatio:false
+        }
+    });
+    const categoryctx = document.getElementById("expenseCategoryChart");
+    new Chart(categoryctx,{
+        type:"doughnut",
+        data:{
+            labels:{{categories|tojson}},
+
+            datasets:[{
+                   data:{{category_amounts|tojson}},
+                   backgroundColor:['#2563eb','#f97316','#16a34a','#9333ea','#eab308','#ec4899','#06b6d4','#64748b']
+        }]
+        },
+        options:{
+            responsive:true,
+            maintainAspectRatio:false
+        }
+    });
+</script>
 </body>
 </html>
