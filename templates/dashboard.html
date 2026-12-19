@@ -67,18 +67,51 @@
     <!-- Analytics -->
     <section class="analytics" style="display: flex;">
 
-            <div class="chart-box" style="height: 300px; width: 600px;">
+            <div class="chart-box" style="height: 300px; width: 920px; margin-left: -20px; margin-top: -20px;">
                 <h3>Income vs Expenses</h3>
                 <canvas id="incomeExpenseChart"></canvas>
             </div>
 
-            <div class="chart-box" style="height: 300px; width: 400px; margin-left: 150px;">
+            <div class="chart-box" style="height: 300px; width: 400px; margin-left: 0px; margin-top: -20px;">
                 <h3>Expense Categories</h3>
                 <canvas id="expenseCategoryChart"></canvas>
             </div>
 
     </section>
     </div>
+    <div class="recent-transactions chart-box">
+
+    <h2>Recent Transactions</h2>
+
+    <table class="transaction-table">
+        <thead>
+            <tr>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Category / Source</th>
+                <th>Date</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for record in recent_transactions %}
+            <tr>
+                <td>{{ record[0] }}</td>
+                <td>₹{{ "%.2f"|format(record[1]) }}</td>
+                <td>{{ record[2] }}</td>
+                <td>{{ record[4] }}</td>
+                <td>{{ record[3] or "-" }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5">No transactions yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
 
 
 
