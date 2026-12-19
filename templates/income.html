@@ -11,26 +11,23 @@
 
     <!-- Sidebar -->
     <aside class="sidebar">
-
-        <h2>💰 Smart Expense Tracker</h2>
-
+        <h2>💰Smart Expense Tracker</h2>
         <nav>
-            <a href="/dashboard">Dashboard</a>
-            <a href="/income" class="active">Income</a>
-            <a href="/expenses">Expenses</a>
-            <a href="/transactions">Transactions</a>
-            <a href="/reports">Reports</a>
-            <a href="/logout">Logout</a>
+            <a href="/dashboard">▦Dashboard</a>
+            <a href="/income">↗Income</a>
+            <a href="/expenses">↘Expenses</a>
+            <a href="/transactions">▤Transactions</a>
+            <a href="/reports">▣Reports</a>
+            <a href="/logout">⇥Logout</a>
         </nav>
-
     </aside>
 
     <!-- Main Content -->
     <main class="main-content">
 
         <header>
-            <span>Personal Finance</span>
-            <span>● {{ session['full_name'] }}</span>
+            <span style="color: black;">Personal Finance</span>
+            <span style="color: black;">● {{ session['full_name'] }}</span>
         </header>
 
         <section class="welcome">
@@ -83,10 +80,10 @@
                 </tr>
                 {% for income in incomes %}
                 <tr>
-                    <td>₹{{income[2]}}</td>
-                    <td>{{income[3]}}</td>
-                    <td>{{income[4]}}</td>
-                    <td>{{income[5]}}</td>
+                    <td style="padding: 10px;" align="center">₹{{income[2]}}</td>
+                    <td style="padding: 10px;" align="center">{{income[3]}}</td>
+                    <td style="padding: 10px;" align="center">{{income[4]}}</td>
+                    <td style="padding: 10px;" align="center">{{income[5]}}</td>
                 </tr>
                 {% endfor %}
             </table>
